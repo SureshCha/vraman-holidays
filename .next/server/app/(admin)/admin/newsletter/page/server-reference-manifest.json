@@ -1,0 +1,29 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/newsletter/page": {
+          "moduleId": 46493,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "4025ad7a47f3e30143fed016bed23012b76372e0f6": {
+      "workers": {
+        "app/(admin)/admin/newsletter/page": {
+          "moduleId": 46493,
+          "async": false,
+          "exportedName": "deleteSubscriber",
+          "filename": "src/app/(admin)/admin/newsletter/actions.ts"
+        }
+      },
+      "exportedName": "deleteSubscriber",
+      "filename": "src/app/(admin)/admin/newsletter/actions.ts"
+    }
+  },
+  "edge": {}
+}

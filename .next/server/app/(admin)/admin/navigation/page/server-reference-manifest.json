@@ -1,0 +1,53 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/navigation/page": {
+          "moduleId": 104562,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "60642e19c11392d2ca06e04ca03134d3660ecce851": {
+      "workers": {
+        "app/(admin)/admin/navigation/page": {
+          "moduleId": 104562,
+          "async": false,
+          "exportedName": "upsertNavItem",
+          "filename": "src/app/(admin)/admin/navigation/actions.ts"
+        }
+      },
+      "exportedName": "upsertNavItem",
+      "filename": "src/app/(admin)/admin/navigation/actions.ts"
+    },
+    "4057bcc46c696ed5e6e13de993b0c58f7850cbfcdc": {
+      "workers": {
+        "app/(admin)/admin/navigation/page": {
+          "moduleId": 104562,
+          "async": false,
+          "exportedName": "deleteNavItem",
+          "filename": "src/app/(admin)/admin/navigation/actions.ts"
+        }
+      },
+      "exportedName": "deleteNavItem",
+      "filename": "src/app/(admin)/admin/navigation/actions.ts"
+    },
+    "40d32defcde5cd11b282656ecb0d0cf37502ed962f": {
+      "workers": {
+        "app/(admin)/admin/navigation/page": {
+          "moduleId": 104562,
+          "async": false,
+          "exportedName": "reorderNavItems",
+          "filename": "src/app/(admin)/admin/navigation/actions.ts"
+        }
+      },
+      "exportedName": "reorderNavItems",
+      "filename": "src/app/(admin)/admin/navigation/actions.ts"
+    }
+  },
+  "edge": {}
+}

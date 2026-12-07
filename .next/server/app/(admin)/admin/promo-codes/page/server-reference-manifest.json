@@ -1,0 +1,41 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/promo-codes/page": {
+          "moduleId": 63016,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "40357248665acb8d628c1dfd66e4cc8dc97427d265": {
+      "workers": {
+        "app/(admin)/admin/promo-codes/page": {
+          "moduleId": 63016,
+          "async": false,
+          "exportedName": "createPromoCode",
+          "filename": "src/app/(admin)/admin/promo-codes/actions.ts"
+        }
+      },
+      "exportedName": "createPromoCode",
+      "filename": "src/app/(admin)/admin/promo-codes/actions.ts"
+    },
+    "4049669521a69df86a4fec420453727f2e16d5ad9a": {
+      "workers": {
+        "app/(admin)/admin/promo-codes/page": {
+          "moduleId": 63016,
+          "async": false,
+          "exportedName": "deletePromoCode",
+          "filename": "src/app/(admin)/admin/promo-codes/actions.ts"
+        }
+      },
+      "exportedName": "deletePromoCode",
+      "filename": "src/app/(admin)/admin/promo-codes/actions.ts"
+    }
+  },
+  "edge": {}
+}

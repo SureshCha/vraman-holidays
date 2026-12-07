@@ -1,0 +1,53 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/promotions/page": {
+          "moduleId": 430321,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "600383cac1d8bd9e6032a4a13977d34a8c445ed9c5": {
+      "workers": {
+        "app/(admin)/admin/promotions/page": {
+          "moduleId": 430321,
+          "async": false,
+          "exportedName": "upsertPromoPopup",
+          "filename": "src/app/(admin)/admin/promotions/actions.ts"
+        }
+      },
+      "exportedName": "upsertPromoPopup",
+      "filename": "src/app/(admin)/admin/promotions/actions.ts"
+    },
+    "404107d297d21d3a5f0b7ce07bf45f5f47b4d6d98c": {
+      "workers": {
+        "app/(admin)/admin/promotions/page": {
+          "moduleId": 430321,
+          "async": false,
+          "exportedName": "deletePromoPopup",
+          "filename": "src/app/(admin)/admin/promotions/actions.ts"
+        }
+      },
+      "exportedName": "deletePromoPopup",
+      "filename": "src/app/(admin)/admin/promotions/actions.ts"
+    },
+    "4051dfac35be02e1db375fe320ac04942b9c2ac582": {
+      "workers": {
+        "app/(admin)/admin/promotions/page": {
+          "moduleId": 430321,
+          "async": false,
+          "exportedName": "reorderPromoPopups",
+          "filename": "src/app/(admin)/admin/promotions/actions.ts"
+        }
+      },
+      "exportedName": "reorderPromoPopups",
+      "filename": "src/app/(admin)/admin/promotions/actions.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,65 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/destinations/page": {
+          "moduleId": 555356,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "40dff06ab9b08a6fbb8dafd0d246f21911182d0be3": {
+      "workers": {
+        "app/(admin)/admin/destinations/page": {
+          "moduleId": 555356,
+          "async": false,
+          "exportedName": "deleteDestination",
+          "filename": "src/app/(admin)/admin/destinations/actions.ts"
+        }
+      },
+      "exportedName": "deleteDestination",
+      "filename": "src/app/(admin)/admin/destinations/actions.ts"
+    },
+    "40525838e9799221107fc891fd6d33c452330922f2": {
+      "workers": {
+        "app/(admin)/admin/destinations/page": {
+          "moduleId": 555356,
+          "async": false,
+          "exportedName": "reorderDestinations",
+          "filename": "src/app/(admin)/admin/destinations/actions.ts"
+        }
+      },
+      "exportedName": "reorderDestinations",
+      "filename": "src/app/(admin)/admin/destinations/actions.ts"
+    },
+    "4003a5abbb428ce519bbd2fa6e510da185b71d9abf": {
+      "workers": {
+        "app/(admin)/admin/destinations/page": {
+          "moduleId": 555356,
+          "async": false,
+          "exportedName": "createDestination",
+          "filename": "src/app/(admin)/admin/destinations/actions.ts"
+        }
+      },
+      "exportedName": "createDestination",
+      "filename": "src/app/(admin)/admin/destinations/actions.ts"
+    },
+    "6094dbe5cd64c1de9b8d0b5d958d156d87d4ec4758": {
+      "workers": {
+        "app/(admin)/admin/destinations/page": {
+          "moduleId": 555356,
+          "async": false,
+          "exportedName": "updateDestination",
+          "filename": "src/app/(admin)/admin/destinations/actions.ts"
+        }
+      },
+      "exportedName": "updateDestination",
+      "filename": "src/app/(admin)/admin/destinations/actions.ts"
+    }
+  },
+  "edge": {}
+}

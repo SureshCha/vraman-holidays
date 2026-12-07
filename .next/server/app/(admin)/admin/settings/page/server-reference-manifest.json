@@ -1,0 +1,29 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/settings/page": {
+          "moduleId": 114713,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "40fae84ba39065fc465d56211793266fded5921012": {
+      "workers": {
+        "app/(admin)/admin/settings/page": {
+          "moduleId": 114713,
+          "async": false,
+          "exportedName": "updateSettings",
+          "filename": "src/app/(admin)/admin/settings/actions.ts"
+        }
+      },
+      "exportedName": "updateSettings",
+      "filename": "src/app/(admin)/admin/settings/actions.ts"
+    }
+  },
+  "edge": {}
+}

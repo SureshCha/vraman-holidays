@@ -1,0 +1,65 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/destinations/trip-types/page": {
+          "moduleId": 432653,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "4003f60db43bc90e00a54f6e47ca7cec8694331eed": {
+      "workers": {
+        "app/(admin)/admin/destinations/trip-types/page": {
+          "moduleId": 432653,
+          "async": false,
+          "exportedName": "createTripType",
+          "filename": "src/app/(admin)/admin/destinations/trip-types/actions.ts"
+        }
+      },
+      "exportedName": "createTripType",
+      "filename": "src/app/(admin)/admin/destinations/trip-types/actions.ts"
+    },
+    "607100cead4d8dff4dd76f9508c9ba12bdeb391b06": {
+      "workers": {
+        "app/(admin)/admin/destinations/trip-types/page": {
+          "moduleId": 432653,
+          "async": false,
+          "exportedName": "updateTripType",
+          "filename": "src/app/(admin)/admin/destinations/trip-types/actions.ts"
+        }
+      },
+      "exportedName": "updateTripType",
+      "filename": "src/app/(admin)/admin/destinations/trip-types/actions.ts"
+    },
+    "40b8a855c8f737bfbc5f5dffdb17203968a0c2aa2f": {
+      "workers": {
+        "app/(admin)/admin/destinations/trip-types/page": {
+          "moduleId": 432653,
+          "async": false,
+          "exportedName": "deleteTripType",
+          "filename": "src/app/(admin)/admin/destinations/trip-types/actions.ts"
+        }
+      },
+      "exportedName": "deleteTripType",
+      "filename": "src/app/(admin)/admin/destinations/trip-types/actions.ts"
+    },
+    "402cef9c70b3b8c4163a36bedb805ea14b9be80448": {
+      "workers": {
+        "app/(admin)/admin/destinations/trip-types/page": {
+          "moduleId": 432653,
+          "async": false,
+          "exportedName": "reorderTripTypes",
+          "filename": "src/app/(admin)/admin/destinations/trip-types/actions.ts"
+        }
+      },
+      "exportedName": "reorderTripTypes",
+      "filename": "src/app/(admin)/admin/destinations/trip-types/actions.ts"
+    }
+  },
+  "edge": {}
+}

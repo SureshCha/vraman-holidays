@@ -1,0 +1,29 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/bookings/new/page": {
+          "moduleId": 725500,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "40604a631c3ed1dfddf77037a8abeffc2252bc7f2f": {
+      "workers": {
+        "app/(admin)/admin/bookings/new/page": {
+          "moduleId": 725500,
+          "async": false,
+          "exportedName": "createManualBooking",
+          "filename": "src/app/(admin)/admin/bookings/actions.ts"
+        }
+      },
+      "exportedName": "createManualBooking",
+      "filename": "src/app/(admin)/admin/bookings/actions.ts"
+    }
+  },
+  "edge": {}
+}

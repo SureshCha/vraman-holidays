@@ -1,0 +1,65 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(site)/packages/page": {
+          "moduleId": 432628,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "80af47589f783a293ac575aad65ac93c87e5d40aa7": {
+      "workers": {
+        "app/(site)/packages/page": {
+          "moduleId": 432628,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/components/site/SiteHeader.tsx"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/components/site/SiteHeader.tsx"
+    },
+    "80f4e3d9ab7fbf8ec053537a6812c0d0eab3f3e009": {
+      "workers": {
+        "app/(site)/packages/page": {
+          "moduleId": 432628,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/components/site/SiteFooter.tsx"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/components/site/SiteFooter.tsx"
+    },
+    "8060222f4102d5e1c35914d21c391e6a6dc7bcf9b2": {
+      "workers": {
+        "app/(site)/packages/page": {
+          "moduleId": 432628,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/components/site/PromoPopup.tsx"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/components/site/PromoPopup.tsx"
+    },
+    "8005eccafeb0ce4eafd880a610be6c41a5ecfc4006": {
+      "workers": {
+        "app/(site)/packages/page": {
+          "moduleId": 432628,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/app/(site)/packages/page.tsx"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/app/(site)/packages/page.tsx"
+    }
+  },
+  "edge": {}
+}

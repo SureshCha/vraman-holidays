@@ -1,0 +1,53 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/users/page": {
+          "moduleId": 322778,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "401cd6075ad075e4fbdbc00714ac0dff24f9a26f79": {
+      "workers": {
+        "app/(admin)/admin/users/page": {
+          "moduleId": 322778,
+          "async": false,
+          "exportedName": "createUser",
+          "filename": "src/app/(admin)/admin/users/actions.ts"
+        }
+      },
+      "exportedName": "createUser",
+      "filename": "src/app/(admin)/admin/users/actions.ts"
+    },
+    "60bb3b197935ac5362812b1fdb72b85ce368201811": {
+      "workers": {
+        "app/(admin)/admin/users/page": {
+          "moduleId": 322778,
+          "async": false,
+          "exportedName": "updateUserRole",
+          "filename": "src/app/(admin)/admin/users/actions.ts"
+        }
+      },
+      "exportedName": "updateUserRole",
+      "filename": "src/app/(admin)/admin/users/actions.ts"
+    },
+    "4007fa224c001252871f8829ebe7fff1bd26c4d406": {
+      "workers": {
+        "app/(admin)/admin/users/page": {
+          "moduleId": 322778,
+          "async": false,
+          "exportedName": "deleteUser",
+          "filename": "src/app/(admin)/admin/users/actions.ts"
+        }
+      },
+      "exportedName": "deleteUser",
+      "filename": "src/app/(admin)/admin/users/actions.ts"
+    }
+  },
+  "edge": {}
+}

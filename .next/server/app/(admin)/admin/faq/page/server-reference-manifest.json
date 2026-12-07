@@ -1,0 +1,53 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/faq/page": {
+          "moduleId": 501608,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "6094364725e3cff35c092da170c88936aa615b657c": {
+      "workers": {
+        "app/(admin)/admin/faq/page": {
+          "moduleId": 501608,
+          "async": false,
+          "exportedName": "upsertFaq",
+          "filename": "src/app/(admin)/admin/faq/actions.ts"
+        }
+      },
+      "exportedName": "upsertFaq",
+      "filename": "src/app/(admin)/admin/faq/actions.ts"
+    },
+    "400f3a8b0f2ec0098cf543452efb072f68917b1224": {
+      "workers": {
+        "app/(admin)/admin/faq/page": {
+          "moduleId": 501608,
+          "async": false,
+          "exportedName": "deleteFaq",
+          "filename": "src/app/(admin)/admin/faq/actions.ts"
+        }
+      },
+      "exportedName": "deleteFaq",
+      "filename": "src/app/(admin)/admin/faq/actions.ts"
+    },
+    "404e7249f45222e67fa4cca6b0fb7cbf2f5f5eff46": {
+      "workers": {
+        "app/(admin)/admin/faq/page": {
+          "moduleId": 501608,
+          "async": false,
+          "exportedName": "reorderFaqs",
+          "filename": "src/app/(admin)/admin/faq/actions.ts"
+        }
+      },
+      "exportedName": "reorderFaqs",
+      "filename": "src/app/(admin)/admin/faq/actions.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,41 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/pages/page": {
+          "moduleId": 34479,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "40f52470ae6ce3ca707daf19cc23d6587ada58787b": {
+      "workers": {
+        "app/(admin)/admin/pages/page": {
+          "moduleId": 34479,
+          "async": false,
+          "exportedName": "createPage",
+          "filename": "src/app/(admin)/admin/pages/actions.ts"
+        }
+      },
+      "exportedName": "createPage",
+      "filename": "src/app/(admin)/admin/pages/actions.ts"
+    },
+    "401890e8e8261afbf8f4cb430acec88bc910dbd909": {
+      "workers": {
+        "app/(admin)/admin/pages/page": {
+          "moduleId": 34479,
+          "async": false,
+          "exportedName": "deletePage",
+          "filename": "src/app/(admin)/admin/pages/actions.ts"
+        }
+      },
+      "exportedName": "deletePage",
+      "filename": "src/app/(admin)/admin/pages/actions.ts"
+    }
+  },
+  "edge": {}
+}

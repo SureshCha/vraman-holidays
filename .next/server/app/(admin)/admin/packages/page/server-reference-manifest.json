@@ -1,0 +1,29 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/packages/page": {
+          "moduleId": 771309,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "40fb07ca75186bf3bef8b83ea3f0f5b16cd69a396f": {
+      "workers": {
+        "app/(admin)/admin/packages/page": {
+          "moduleId": 771309,
+          "async": false,
+          "exportedName": "deletePackage",
+          "filename": "src/app/(admin)/admin/packages/actions.ts"
+        }
+      },
+      "exportedName": "deletePackage",
+      "filename": "src/app/(admin)/admin/packages/actions.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,41 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/blog/new/page": {
+          "moduleId": 905428,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "4099c625c20273d4a74274bbc59c69f253fecaaa14": {
+      "workers": {
+        "app/(admin)/admin/blog/new/page": {
+          "moduleId": 905428,
+          "async": false,
+          "exportedName": "createPost",
+          "filename": "src/app/(admin)/admin/blog/actions.ts"
+        }
+      },
+      "exportedName": "createPost",
+      "filename": "src/app/(admin)/admin/blog/actions.ts"
+    },
+    "6043f928927795d468e557c8d609502d90d2f2675d": {
+      "workers": {
+        "app/(admin)/admin/blog/new/page": {
+          "moduleId": 905428,
+          "async": false,
+          "exportedName": "updatePost",
+          "filename": "src/app/(admin)/admin/blog/actions.ts"
+        }
+      },
+      "exportedName": "updatePost",
+      "filename": "src/app/(admin)/admin/blog/actions.ts"
+    }
+  },
+  "edge": {}
+}

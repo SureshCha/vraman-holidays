@@ -1,0 +1,113 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/packages/[id]/edit/page": {
+          "moduleId": 37488,
+          "async": false,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "40f95ac5ddfdcd25edc7c60e571bc23bd2d16a411c": {
+      "workers": {
+        "app/(admin)/admin/packages/[id]/edit/page": {
+          "moduleId": 37488,
+          "async": false,
+          "exportedName": "createPackage",
+          "filename": "src/app/(admin)/admin/packages/actions.ts"
+        }
+      },
+      "exportedName": "createPackage",
+      "filename": "src/app/(admin)/admin/packages/actions.ts"
+    },
+    "60eda0d6bfa80d7bb3934a487bc17fe74db415938f": {
+      "workers": {
+        "app/(admin)/admin/packages/[id]/edit/page": {
+          "moduleId": 37488,
+          "async": false,
+          "exportedName": "updatePackageDetails",
+          "filename": "src/app/(admin)/admin/packages/actions.ts"
+        }
+      },
+      "exportedName": "updatePackageDetails",
+      "filename": "src/app/(admin)/admin/packages/actions.ts"
+    },
+    "60e0ae9f5ef23f5006636a3849d384c228c5053a4a": {
+      "workers": {
+        "app/(admin)/admin/packages/[id]/edit/page": {
+          "moduleId": 37488,
+          "async": false,
+          "exportedName": "updatePackageSeo",
+          "filename": "src/app/(admin)/admin/packages/actions.ts"
+        }
+      },
+      "exportedName": "updatePackageSeo",
+      "filename": "src/app/(admin)/admin/packages/actions.ts"
+    },
+    "6000d421dae03712d5249ea54d7858221882c71c47": {
+      "workers": {
+        "app/(admin)/admin/packages/[id]/edit/page": {
+          "moduleId": 37488,
+          "async": false,
+          "exportedName": "upsertItineraryDay",
+          "filename": "src/app/(admin)/admin/packages/actions.ts"
+        }
+      },
+      "exportedName": "upsertItineraryDay",
+      "filename": "src/app/(admin)/admin/packages/actions.ts"
+    },
+    "40a4858d10cc81aa68c2bf12ec3756b6620d71fdc8": {
+      "workers": {
+        "app/(admin)/admin/packages/[id]/edit/page": {
+          "moduleId": 37488,
+          "async": false,
+          "exportedName": "deleteItineraryDay",
+          "filename": "src/app/(admin)/admin/packages/actions.ts"
+        }
+      },
+      "exportedName": "deleteItineraryDay",
+      "filename": "src/app/(admin)/admin/packages/actions.ts"
+    },
+    "60387b185fbeaeecb343e4ec4f3d452dbc946848ad": {
+      "workers": {
+        "app/(admin)/admin/packages/[id]/edit/page": {
+          "moduleId": 37488,
+          "async": false,
+          "exportedName": "reorderItineraryDays",
+          "filename": "src/app/(admin)/admin/packages/actions.ts"
+        }
+      },
+      "exportedName": "reorderItineraryDays",
+      "filename": "src/app/(admin)/admin/packages/actions.ts"
+    },
+    "60c36038a878292d1a53c5f5ed147ed8b39d595b1d": {
+      "workers": {
+        "app/(admin)/admin/packages/[id]/edit/page": {
+          "moduleId": 37488,
+          "async": false,
+          "exportedName": "upsertDeparture",
+          "filename": "src/app/(admin)/admin/packages/actions.ts"
+        }
+      },
+      "exportedName": "upsertDeparture",
+      "filename": "src/app/(admin)/admin/packages/actions.ts"
+    },
+    "40ca4d13a8b7d023f9b78366f485ff79fb1f5d426e": {
+      "workers": {
+        "app/(admin)/admin/packages/[id]/edit/page": {
+          "moduleId": 37488,
+          "async": false,
+          "exportedName": "deleteDeparture",
+          "filename": "src/app/(admin)/admin/packages/actions.ts"
+        }
+      },
+      "exportedName": "deleteDeparture",
+      "filename": "src/app/(admin)/admin/packages/actions.ts"
+    }
+  },
+  "edge": {}
+}

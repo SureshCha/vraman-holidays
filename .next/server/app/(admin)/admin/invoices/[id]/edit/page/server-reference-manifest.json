@@ -1,0 +1,41 @@
+{
+  "node": {
+    "805bd56797f0d0957edf6f290b9ea0e6f1cf4df6b4": {
+      "workers": {
+        "app/(admin)/admin/invoices/[id]/edit/page": {
+          "moduleId": 482981,
+          "async": true,
+          "exportedName": "$$RSC_SERVER_CACHE_0",
+          "filename": "src/lib/settings.ts"
+        }
+      },
+      "exportedName": "$$RSC_SERVER_CACHE_0",
+      "filename": "src/lib/settings.ts"
+    },
+    "40a429a137ccfdea2444a11badd876cfe8c75f3614": {
+      "workers": {
+        "app/(admin)/admin/invoices/[id]/edit/page": {
+          "moduleId": 482981,
+          "async": true,
+          "exportedName": "createInvoice",
+          "filename": "src/app/(admin)/admin/invoices/actions.ts"
+        }
+      },
+      "exportedName": "createInvoice",
+      "filename": "src/app/(admin)/admin/invoices/actions.ts"
+    },
+    "6092afbf6b679db60957fa6394deacb24eadb185fc": {
+      "workers": {
+        "app/(admin)/admin/invoices/[id]/edit/page": {
+          "moduleId": 482981,
+          "async": true,
+          "exportedName": "updateInvoice",
+          "filename": "src/app/(admin)/admin/invoices/actions.ts"
+        }
+      },
+      "exportedName": "updateInvoice",
+      "filename": "src/app/(admin)/admin/invoices/actions.ts"
+    }
+  },
+  "edge": {}
+}
