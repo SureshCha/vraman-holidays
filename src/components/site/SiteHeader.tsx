@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { HeaderBar } from "./HeaderBar";
 import type { HeaderNavItem } from "./HeaderNav";
+import { filterNavByFeatures } from "@/lib/feature-paths";
 
 async function getHeaderNav() {
   "use cache";
@@ -17,7 +18,7 @@ async function getHeaderNav() {
 export async function SiteHeader() {
   const [settings, navRows] = await Promise.all([getSettings(), getHeaderNav()]);
 
-  const navItems: HeaderNavItem[] = navRows.map((item) => ({
+  const navItems: HeaderNavItem[] = filterNavByFeatures(navRows, settings.featureFlags).map((item) => ({
     id: item.id,
     label: item.label,
     href: item.href,

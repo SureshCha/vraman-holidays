@@ -10,6 +10,12 @@ import { DeparturePicker } from "@/components/site/DeparturePicker";
 import { TrustBadges } from "@/components/site/TrustBadges";
 import { RouteMap } from "@/components/site/RouteMap";
 import { Star, Quote } from "lucide-react";
+import { getSettings } from "@/lib/settings";
+import { WRITE_REVIEW_PATH } from "@/lib/testimonials";
+import { getPublicTestimonials } from "@/lib/testimonials-data";
+import { TestimonialAvatar } from "@/components/site/TestimonialAvatar";
+import { VerifiedBadge } from "@/components/site/VerifiedBadge";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { SocialShare } from "@/components/site/SocialShare";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
@@ -28,12 +34,6 @@ async function getPackage(slug: string) {
       tripTypes: { select: { name: true } },
       itinerary: { orderBy: { dayNumber: "asc" } },
       departures: { orderBy: { departureDate: "asc" } },
-      testimonials: {
-        where: { status: "PUBLISHED" },
-        orderBy: { createdAt: "desc" },
-        take: 6,
-        select: { id: true, name: true, location: true, rating: true, content: true },
-      },
     },
   });
 }
@@ -53,7 +53,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function PackageDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   await connection();
   const { slug } = await params;
-  const pkg = await getPackage(slug);
+  // Reviews are cached separately (tag "testimonials"), so moderating a review
+  // doesn't invalidate every package page. [] when testimonials are off.
+  const [pkg, settings, reviews] = await Promise.all([
+    getPackage(slug),
+    getSettings(),
+    getPublicTestimonials({ packageSlug: slug, limit: 6, featuredFirst: true }),
+  ]);
   if (!pkg) notFound();
 
   const highlights = (pkg.highlights as string[] | null) ?? [];
@@ -209,18 +215,19 @@ export default async function PackageDetailPage({ params }: { params: Promise<{ 
               )}
 
               {/* Reviews */}
-              {pkg.testimonials && pkg.testimonials.length > 0 && (
+              {reviews.length > 0 && (
                 <section className="space-y-4">
                   <h2 className="text-xl font-bold">Traveller Reviews</h2>
                   <div className="space-y-4">
-                    {pkg.testimonials.map((t: { id: string; name: string; location?: string | null; rating: number; content: string }) => (
+                    {reviews.map((t) => (
                       <div key={t.id} className="rounded-2xl border bg-card p-5 space-y-3">
                         <div className="flex items-center gap-3">
-                          <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold text-sm">
-                            {t.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase()}
-                          </div>
+                          <TestimonialAvatar name={t.name} imageUrl={t.imageUrl} size={40} />
                           <div>
-                            <p className="font-semibold text-sm">{t.name}</p>
+                            <p className="font-semibold text-sm flex items-center gap-1.5">
+                              {t.name}
+                              {t.verified && <VerifiedBadge />}
+                            </p>
                             {t.location && <p className="text-xs text-muted-foreground">{t.location}</p>}
                           </div>
                           <div className="ml-auto flex gap-0.5">
@@ -237,6 +244,18 @@ export default async function PackageDetailPage({ params }: { params: Promise<{ 
                     ))}
                   </div>
                 </section>
+              )}
+
+              {settings.featureFlags.enableTestimonials && (
+                <p className="text-sm text-muted-foreground">
+                  Travelled on this trip?{" "}
+                  <Link
+                    href={`${WRITE_REVIEW_PATH}?package=${encodeURIComponent(pkg.id)}`}
+                    className="font-medium text-primary hover:underline"
+                  >
+                    Share your review →
+                  </Link>
+                </p>
               )}
 
               {/* Related Packages */}

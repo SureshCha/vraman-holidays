@@ -2,8 +2,16 @@ import {
   Html, Head, Body, Container, Heading, Text, Section, Hr, Link,
 } from "@react-email/components";
 
+export type AdminNotificationType = "booking" | "enquiry" | "review";
+
+const HEADINGS: Record<AdminNotificationType, string> = {
+  booking: "New Booking",
+  enquiry: "New Enquiry",
+  review: "New Review to Approve",
+};
+
 interface AdminNotificationProps {
-  type: "booking" | "enquiry";
+  type: AdminNotificationType;
   summary: string;
   detailUrl: string;
   brandName: string;
@@ -16,7 +24,7 @@ export function AdminNotification({ type, summary, detailUrl, brandName }: Admin
       <Body style={{ fontFamily: "Arial, sans-serif", backgroundColor: "#f6f6f6", padding: "20px" }}>
         <Container style={{ backgroundColor: "#fff", padding: "32px", borderRadius: "8px", maxWidth: "500px" }}>
           <Heading as="h1" style={{ fontSize: "20px", marginBottom: "16px" }}>
-            New {type === "booking" ? "Booking" : "Enquiry"} — {brandName}
+            {HEADINGS[type]} — {brandName}
           </Heading>
 
           <Section style={{ backgroundColor: "#f9fafb", padding: "16px", borderRadius: "6px", margin: "16px 0" }}>

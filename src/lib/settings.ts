@@ -67,6 +67,8 @@ export interface EmailTemplates {
   replyTo: string;
   bookingSubject: string;
   enquirySubject: string;
+  /** Subject of the post-trip "how was your trip?" email. Added by migration; optional for older rows. */
+  reviewRequestSubject?: string;
   footerText: string;
 }
 

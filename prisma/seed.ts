@@ -72,6 +72,7 @@ async function main() {
         replyTo: "info@vramanholidays.com.np",
         bookingSubject: "Your booking is confirmed — Vraman Holidays",
         enquirySubject: "We received your enquiry — Vraman Holidays",
+        reviewRequestSubject: "How was your trip with Vraman Holidays?",
         footerText: "Vraman Holidays Pvt. Ltd., Thamel, Kathmandu",
       },
       paymentConfig: {

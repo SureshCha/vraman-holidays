@@ -3,7 +3,9 @@ import { sendMail, isEmailConfigured } from "./mailer";
 import { render } from "@react-email/render";
 import { BookingConfirmation } from "./templates/BookingConfirmation";
 import { BookingReceived } from "./templates/BookingReceived";
-import { AdminNotification } from "./templates/AdminNotification";
+import { AdminNotification, type AdminNotificationType } from "./templates/AdminNotification";
+import { ReviewRequest } from "./templates/ReviewRequest";
+import { WRITE_REVIEW_PATH } from "@/lib/testimonials";
 import { EnquiryAck } from "./templates/EnquiryAck";
 import { PaymentFailure } from "./templates/PaymentFailure";
 import { DailyDigest } from "./templates/DailyDigest";
@@ -100,8 +102,14 @@ export async function sendBookingReceived(bookingId: string): Promise<void> {
   }
 }
 
+const ADMIN_SUBJECTS: Record<AdminNotificationType, string> = {
+  booking: "New booking: booking received",
+  enquiry: "New enquiry: enquiry received",
+  review: "New review waiting for approval",
+};
+
 export async function sendAdminNotification(
-  type: "booking" | "enquiry",
+  type: AdminNotificationType,
   id: string
 ): Promise<void> {
   if (!isEmailConfigured()) return;
@@ -122,6 +130,21 @@ export async function sendAdminNotification(
       const t = booking.travellers[0];
       summary = `Ref: ${booking.bookingRef}\nPackage: ${booking.package.title}\nTraveller: ${t?.firstName ?? ""} ${t?.lastName ?? ""}\nEmail: ${t?.email ?? ""}\nAmount: ${booking.currency} ${(booking.totalAmount / 100).toLocaleString()}`;
       detailUrl = `${BASE_URL}/admin/bookings/${id}`;
+    } else if (type === "review") {
+      const review = await db.testimonial.findUnique({
+        where: { id },
+        include: { package: { select: { title: true } } },
+      });
+      if (!review) return;
+      summary = [
+        `Name: ${review.name}`,
+        review.email ? `Email: ${review.email}` : "",
+        `Rating: ${review.rating}/5`,
+        review.package ? `Package: ${review.package.title}` : "",
+        review.bookingId ? "Verified: yes (matched a booking)" : "Verified: no",
+        `Review: ${review.content.slice(0, 300)}`,
+      ].filter(Boolean).join("\n");
+      detailUrl = `${BASE_URL}/admin/testimonials`;
     } else {
       const enquiry = await db.enquiry.findUnique({ where: { id } });
       if (!enquiry) return;
@@ -141,7 +164,7 @@ export async function sendAdminNotification(
     await sendMail({
       from: settings.emailTemplates.fromEmail,
       to: settings.emailTemplates.replyTo,
-      subject: `[${settings.brand.name}] New ${type}: ${type === "booking" ? "booking received" : "enquiry received"}`,
+      subject: `[${settings.brand.name}] ${ADMIN_SUBJECTS[type]}`,
       html,
     });
   } catch (e) {
@@ -172,6 +195,69 @@ export async function sendEnquiryAck(enquiryId: string): Promise<void> {
     });
   } catch (e) {
     console.error("Failed to send enquiry ack:", e);
+  }
+}
+
+/**
+ * Post-trip "how was your trip?" email to the primary traveller, linking to the
+ * review form with the booking reference prefilled. Sent at most once per
+ * booking: `reviewRequestedAt` is claimed atomically before sending, and
+ * released again if the send fails so a later status save can retry.
+ * Skipped when testimonials are switched off, the booking isn't COMPLETED, or
+ * the traveller has already left a review.
+ */
+export async function sendReviewRequest(bookingId: string): Promise<void> {
+  if (!isEmailConfigured()) return;
+  const settings = await getSettings();
+  if (!settings.featureFlags.enableTestimonials) return;
+
+  const claimed = await db.booking.updateMany({
+    where: {
+      id: bookingId,
+      status: "COMPLETED",
+      reviewRequestedAt: null,
+      testimonial: { is: null },
+      // Don't use up the one request on a booking with no address yet (common for
+      // manual bookings); it's sent once staff add the email and save as Completed.
+      travellers: { some: { isPrimary: true, email: { not: "" } } },
+    },
+    data: { reviewRequestedAt: new Date() },
+  });
+  if (claimed.count === 0) return;
+
+  try {
+    const booking = await db.booking.findUnique({
+      where: { id: bookingId },
+      include: {
+        package: { select: { title: true } },
+        travellers: { where: { isPrimary: true }, take: 1 },
+      },
+    });
+    const traveller = booking?.travellers[0];
+    if (!booking || !traveller?.email) return;
+
+    const html = await render(
+      ReviewRequest({
+        name: traveller.firstName,
+        packageTitle: booking.package.title,
+        bookingRef: booking.bookingRef,
+        reviewUrl: `${BASE_URL}${WRITE_REVIEW_PATH}?ref=${encodeURIComponent(booking.bookingRef)}`,
+        brandName: settings.brand.name,
+        footerText: settings.emailTemplates.footerText,
+      })
+    );
+
+    await sendMail({
+      from: settings.emailTemplates.fromEmail,
+      to: traveller.email,
+      subject: settings.emailTemplates.reviewRequestSubject || `How was your trip with ${settings.brand.name}?`,
+      html,
+    });
+  } catch (e) {
+    console.error("Failed to send review request:", e);
+    await db.booking
+      .update({ where: { id: bookingId }, data: { reviewRequestedAt: null } })
+      .catch(() => {});
   }
 }
 

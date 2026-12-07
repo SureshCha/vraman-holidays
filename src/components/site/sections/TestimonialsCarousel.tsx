@@ -3,44 +3,15 @@
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Star, Quote, BadgeCheck } from "lucide-react";
-import { SmartMedia } from "../SmartMedia";
-
-interface Testimonial {
-  id: string;
-  name: string;
-  location?: string | null;
-  rating: number;
-  content: string;
-  imageUrl?: string | null;
-}
-
-function Avatar({ name, imageUrl }: { name: string; imageUrl?: string | null }) {
-  if (imageUrl) {
-    return (
-      <div className="relative h-12 w-12 rounded-full overflow-hidden ring-2 ring-primary/20">
-        <SmartMedia src={imageUrl} alt={name} fill className="absolute inset-0 h-full w-full object-cover" sizes="48px" />
-      </div>
-    );
-  }
-  // Initials avatar with gradient
-  const initials = name
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-  return (
-    <div className="h-12 w-12 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-bold text-sm ring-2 ring-primary/20">
-      {initials}
-    </div>
-  );
-}
+import { ChevronLeft, ChevronRight, Star, Quote } from "lucide-react";
+import { TestimonialAvatar } from "../TestimonialAvatar";
+import { VerifiedBadge } from "../VerifiedBadge";
+import type { PublicTestimonial } from "@/lib/testimonials-data";
 
 export function TestimonialsCarousel({
   testimonials,
 }: {
-  testimonials: Testimonial[];
+  testimonials: PublicTestimonial[];
 }) {
   const [emblaRef, emblaApi] = useEmblaCarousel(
     { loop: true, align: "start" },
@@ -96,11 +67,11 @@ export function TestimonialsCarousel({
 
                 {/* Author */}
                 <div className="flex items-center gap-3 pt-2 border-t">
-                  <Avatar name={t.name} imageUrl={t.imageUrl} />
+                  <TestimonialAvatar name={t.name} imageUrl={t.imageUrl} />
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <p className="font-semibold text-sm truncate">{t.name}</p>
-                      <BadgeCheck className="h-3.5 w-3.5 text-primary shrink-0" />
+                      {t.verified && <VerifiedBadge compact />}
                     </div>
                     {t.location && (
                       <p className="text-xs text-muted-foreground truncate">

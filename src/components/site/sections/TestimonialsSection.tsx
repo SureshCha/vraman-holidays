@@ -1,9 +1,8 @@
-import { cacheTag } from "next/cache";
-import { db } from "@/lib/db";
 import { AnimatedSection } from "./AnimatedSection";
 import { TestimonialsCarousel } from "./TestimonialsCarousel";
 import { MediaBackground } from "./MediaBackground";
 import { safeMediaUrl } from "@/lib/media";
+import { getPublicTestimonials } from "@/lib/testimonials-data";
 
 interface TestimonialsData {
   title?: string;
@@ -13,30 +12,10 @@ interface TestimonialsData {
   posterUrl?: string;
 }
 
-async function getTestimonials(limit: number) {
-  "use cache";
-  cacheTag("testimonials");
-  return db.testimonial.findMany({
-    where: { status: "PUBLISHED" },
-    take: limit,
-    orderBy: { createdAt: "desc" },
-  });
-}
-
 export async function TestimonialsSection({ data, immersive = false }: { data: TestimonialsData; immersive?: boolean }) {
-  const limit = data.limit ?? 6;
-  const testimonials = await getTestimonials(limit);
-
+  // Staff-picked featured reviews first, then the newest. [] when the feature is off.
+  const testimonials = await getPublicTestimonials({ limit: data.limit ?? 6, featuredFirst: true });
   if (testimonials.length === 0) return null;
-
-  const serialized = testimonials.map((t) => ({
-    id: t.id,
-    name: t.name,
-    location: t.location,
-    rating: t.rating,
-    content: t.content,
-    imageUrl: t.imageUrl,
-  }));
 
   const bg = safeMediaUrl(data.backgroundVideo) || safeMediaUrl(data.backgroundImage);
   const dark = !!bg || immersive;
@@ -64,7 +43,7 @@ export async function TestimonialsSection({ data, immersive = false }: { data: T
           </div>
         </AnimatedSection>
 
-        <TestimonialsCarousel testimonials={serialized} />
+        <TestimonialsCarousel testimonials={testimonials} />
       </div>
     </section>
   );

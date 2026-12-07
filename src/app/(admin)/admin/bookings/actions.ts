@@ -30,6 +30,14 @@ async function sendAdminOnlyNotification(bookingId: string) {
   sendAdminNotification("booking", bookingId).catch(() => {});
 }
 
+/** When a booking becomes COMPLETED, email the traveller a review request
+ *  (sendReviewRequest itself guarantees it goes out at most once). */
+async function requestReviewIfCompleted(bookingId: string, status: BookingStatus) {
+  if (status !== "COMPLETED") return;
+  const { sendReviewRequest } = await import("@/lib/email/send");
+  sendReviewRequest(bookingId).catch(() => {});
+}
+
 async function confirmBookingAndNotify(bookingId: string) {
   await db.booking.update({ where: { id: bookingId }, data: { status: "CONFIRMED" } });
   await sendConfirmationEmails(bookingId);
@@ -41,6 +49,7 @@ export async function updateBookingStatus(id: string, status: BookingStatus): Pr
 
   await db.booking.update({ where: { id }, data: { status } });
   logAction(session.user.id, "booking.status_change", "Booking", id, { status });
+  await requestReviewIfCompleted(id, status);
   revalidatePath("/admin/bookings");
   return { success: true, data: undefined };
 }
@@ -108,6 +117,7 @@ export async function updateBookingDetails(
     discountAmount,
     travelInsurance,
   });
+  await requestReviewIfCompleted(id, status);
 
   revalidatePath("/admin/bookings");
   revalidatePath(`/admin/bookings/${id}`);
@@ -297,6 +307,8 @@ export async function createManualBooking(
   } else {
     await sendAdminOnlyNotification(booking.id);
   }
+  // A booking entered as already COMPLETED (e.g. a past trip) also gets the review request.
+  await requestReviewIfCompleted(booking.id, status);
 
   revalidatePath("/admin/bookings");
   return { success: true, data: { bookingId: booking.id, bookingRef } };
