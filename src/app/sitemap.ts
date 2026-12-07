@@ -1,17 +1,21 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
+import { getSettings } from "@/lib/settings";
+import { REVIEWS_PATH } from "@/lib/testimonials";
+import { isPathEnabled } from "@/lib/feature-paths";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
-  const [destinations, packages, blogPosts, legalPages] = await Promise.all([
+  const [destinations, packages, blogPosts, legalPages, settings] = await Promise.all([
     db.destination.findMany({ where: { status: "PUBLISHED" }, select: { slug: true, updatedAt: true } }),
     db.package.findMany({ where: { status: "PUBLISHED" }, select: { slug: true, updatedAt: true } }),
     db.blogPost.findMany({ where: { status: "PUBLISHED" }, select: { slug: true, updatedAt: true } }),
     db.legalPage.findMany({ select: { slug: true, updatedAt: true } }),
+    getSettings(),
   ]);
 
-  const staticRoutes: MetadataRoute.Sitemap = [
+  const staticRoutes = ([
     { url: baseUrl, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
     { url: `${baseUrl}/signature-journeys`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/destinations`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
@@ -27,7 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/faq`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/propose`, changeFrequency: "monthly", priority: 0.5 },
-  ];
+    { url: `${baseUrl}${REVIEWS_PATH}`, changeFrequency: "weekly", priority: 0.5 },
+  ] satisfies MetadataRoute.Sitemap).filter((r) => isPathEnabled(r.url.slice(baseUrl.length) || "/", settings.featureFlags));
 
   return [
     ...staticRoutes,

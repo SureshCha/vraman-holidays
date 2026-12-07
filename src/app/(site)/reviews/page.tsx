@@ -1,19 +1,11 @@
-import { SmartMedia } from "@/components/site/SmartMedia";
 import Link from "next/link";
-import { cacheTag } from "next/cache";
-import { db } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
+import { WRITE_REVIEW_PATH } from "@/lib/testimonials";
+import { getPublicTestimonials } from "@/lib/testimonials-data";
+import { TestimonialAvatar } from "@/components/site/TestimonialAvatar";
+import { VerifiedBadge } from "@/components/site/VerifiedBadge";
 import { Star, Quote, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-
-async function getTestimonials() {
-  "use cache";
-  cacheTag("testimonials");
-  return db.testimonial.findMany({
-    where: { status: "PUBLISHED" },
-    orderBy: { createdAt: "desc" },
-  });
-}
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -25,7 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ReviewsPage() {
-  const [settings, testimonials] = await Promise.all([getSettings(), getTestimonials()]);
+  // The /reviews layout already 404s when testimonials are switched off.
+  const [settings, testimonials] = await Promise.all([getSettings(), getPublicTestimonials()]);
 
   return (
     <main>
@@ -70,22 +63,18 @@ export default async function ReviewsPage() {
                   &ldquo;{t.content}&rdquo;
                 </blockquote>
                 <figcaption className="flex items-center gap-3 mt-6 pt-5 border-t">
-                  {t.imageUrl ? (
-                    <SmartMedia
-                      src={t.imageUrl}
-                      alt={t.name}
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-full object-cover ring-2 ring-primary/10"
-                    />
-                  ) : (
-                    <div className="h-11 w-11 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-semibold">
-                      {t.name[0]}
-                    </div>
-                  )}
-                  <div>
-                    <p className="font-semibold text-sm">{t.name}</p>
+                  <TestimonialAvatar name={t.name} imageUrl={t.imageUrl} size={44} />
+                  <div className="min-w-0">
+                    <p className="font-semibold text-sm flex items-center gap-1.5">
+                      {t.name}
+                      {t.verified && <VerifiedBadge />}
+                    </p>
                     {t.location && <p className="text-xs text-muted-foreground">{t.location}</p>}
+                    {t.package && (
+                      <Link href={`/packages/${t.package.slug}`} className="text-xs text-primary hover:underline">
+                        {t.package.title}
+                      </Link>
+                    )}
                   </div>
                 </figcaption>
               </figure>
@@ -100,7 +89,7 @@ export default async function ReviewsPage() {
             We&apos;d love to hear your story — and share it with future travellers.
           </p>
           <Link
-            href="/contact"
+            href={WRITE_REVIEW_PATH}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-primary-foreground font-medium shadow-sm hover:bg-primary/90 hover:shadow-md transition-all"
           >
             Share your experience

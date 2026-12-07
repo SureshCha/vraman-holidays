@@ -52,6 +52,12 @@ enum EnquiryType {
   PROPOSE
 }
 
+/// Who created a testimonial: staff in the admin panel, or a visitor via /reviews/write.
+enum TestimonialSource {
+  ADMIN
+  CUSTOMER
+}
+
 enum InvoiceStatus {
   DRAFT
   SENT
@@ -82,18 +88,18 @@ enum SectionType {
 // ─── Auth Models (Auth.js / NextAuth v5) ─────────────────────────────────────
 
 model User {
-  id            String        @id @default(cuid())
-  email         String        @unique
-  name          String?
-  passwordHash  String
-  role          Role          @default(EDITOR)
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
-  accounts      Account[]
-  sessions      Session[]
-  blogPosts     BlogPost[]
-  mediaAssets   MediaAsset[]
-  auditLogs     AuditLog[]
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String?
+  passwordHash String
+  role         Role         @default(EDITOR)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  accounts     Account[]
+  sessions     Session[]
+  blogPosts    BlogPost[]
+  mediaAssets  MediaAsset[]
+  auditLogs    AuditLog[]
 }
 
 model Account {
@@ -121,6 +127,7 @@ model Session {
   userId       String
   expires      DateTime
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
 }
 
@@ -170,6 +177,7 @@ model Navigation {
   parentId  String?
   parent    Navigation?  @relation("NavTree", fields: [parentId], references: [id])
   children  Navigation[] @relation("NavTree")
+
   @@index([parentId])
   @@index([location])
 }
@@ -212,7 +220,7 @@ model Package {
   tripTypes       TripType[]
   durationDays    Int
   durationNights  Int
-  priceFrom       Int                // minor units (paisa for NPR)
+  priceFrom       Int // minor units (paisa for NPR)
   currency        String             @default("NPR")
   /// Origin city, e.g. "Kathmandu" (round-trip)
   departureCity   String?
@@ -244,27 +252,28 @@ model Package {
   testimonials    Testimonial[]
   createdAt       DateTime           @default(now())
   updatedAt       DateTime           @updatedAt
+
   @@index([destinationId])
   @@index([status])
 }
 
 model ItineraryDay {
-  id            String   @id @default(cuid())
+  id            String  @id @default(cuid())
   packageId     String
-  package       Package  @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  package       Package @relation(fields: [packageId], references: [id], onDelete: Cascade)
   dayNumber     Int
   title         String
   /// Day catchline, e.g. "A Vibrant Seaside Escape"
   subtitle      String?
   /// Condensed route, e.g. "Airport → Van → Alcazar Show"
   summaryStrip  String?
-  description   String   @db.Text
+  description   String  @db.Text
   /// { breakfast: boolean, lunch: boolean, dinner: boolean }
   meals         Json?
   accommodation String?
   imageUrl      String?
   /// String[] — multiple Cloudinary URLs per day
-  images        Json     @default("[]")
+  images        Json    @default("[]")
   /// Warning/alert note, e.g. "Safari World closed every Monday"
   alert         String?
   /// GPS coordinates for the route map (optional per day)
@@ -272,6 +281,7 @@ model ItineraryDay {
   longitude     Float?
   /// Elevation in meters above sea level
   elevation     Int?
+
   @@index([packageId])
 }
 
@@ -287,30 +297,36 @@ model PackageDeparture {
   priceOverride Int?
   currency      String    @default("NPR")
   bookings      Booking[]
+
   @@index([packageId])
 }
 
 // ─── Bookings & Payments ──────────────────────────────────────────────────────
 
 model Booking {
-  id          String             @id @default(cuid())
-  bookingRef  String             @unique @default(cuid())
-  packageId   String
-  package     Package            @relation(fields: [packageId], references: [id])
-  departureId String?
-  departure   PackageDeparture?  @relation(fields: [departureId], references: [id])
-  status      BookingStatus      @default(PENDING)
-  totalAmount Int
-  currency    String             @default("NPR")
+  id                String               @id @default(cuid())
+  bookingRef        String               @unique @default(cuid())
+  packageId         String
+  package           Package              @relation(fields: [packageId], references: [id])
+  departureId       String?
+  departure         PackageDeparture?    @relation(fields: [departureId], references: [id])
+  status            BookingStatus        @default(PENDING)
+  totalAmount       Int
+  currency          String               @default("NPR")
   /// Applied promo code id (if any) and the discount it produced, in minor units.
-  promoCodeId    String?
-  discountAmount Int             @default(0)
-  notes              String?            @db.Text
-  travelInsurance    Boolean            @default(false)
-  travellers         Traveller[]
-  payments    PaymentTransaction[]
-  createdAt   DateTime           @default(now())
-  updatedAt   DateTime           @updatedAt
+  promoCodeId       String?
+  discountAmount    Int                  @default(0)
+  notes             String?              @db.Text
+  travelInsurance   Boolean              @default(false)
+  /// Set when the post-trip review-request email has been sent (sent once only).
+  reviewRequestedAt DateTime?
+  travellers        Traveller[]
+  payments          PaymentTransaction[]
+  /// The verified review left for this booking, if any.
+  testimonial       Testimonial?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
   @@index([packageId])
   @@index([departureId])
   @@index([status])
@@ -318,19 +334,20 @@ model Booking {
 }
 
 model Traveller {
-  id          String    @id @default(cuid())
-  bookingId   String
-  booking     Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
-  firstName   String
-  lastName    String
-  email       String
-  phone       String
-  nationality String?
+  id              String    @id @default(cuid())
+  bookingId       String
+  booking         Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  firstName       String
+  lastName        String
+  email           String
+  phone           String
+  nationality     String?
   passportNo      String?
   dob             DateTime?
   address         String?
-  specialRequests String?    @db.Text
+  specialRequests String?   @db.Text
   isPrimary       Boolean   @default(false)
+
   @@index([bookingId])
 }
 
@@ -376,6 +393,7 @@ model BlogPost {
   tags            Json          @default("[]")
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
+
   @@index([authorId])
   @@index([status])
 }
@@ -383,19 +401,30 @@ model BlogPost {
 // ─── Testimonials ──────────────────────────────────────────────────────────────
 
 model Testimonial {
-  id        String        @id @default(cuid())
+  id        String            @id @default(cuid())
   name      String
   location  String?
   packageId String?
-  package   Package?      @relation(fields: [packageId], references: [id])
-  rating    Int           // 1–5
-  content   String        @db.Text
+  package   Package?          @relation(fields: [packageId], references: [id])
+  rating    Int // 1–5
+  content   String            @db.Text
   imageUrl  String?
-  status    ContentStatus @default(DRAFT)
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  status    ContentStatus     @default(DRAFT)
+  /// Reviewer's email (customer submissions). Private — never rendered publicly.
+  email     String?
+  source    TestimonialSource @default(ADMIN)
+  /// Set only by the server when a submitted booking ref + email match a real booking.
+  /// A testimonial is "verified" exactly when this is non-null.
+  bookingId String?           @unique
+  booking   Booking?          @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  /// Staff-picked; featured testimonials are shown first in the homepage carousel.
+  featured  Boolean           @default(false)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
   @@index([packageId])
   @@index([status])
+  @@index([status, featured])
 }
 
 // ─── Enquiries ─────────────────────────────────────────────────────────────────
@@ -440,6 +469,7 @@ model PageSection {
   /// Section-specific payload, structure depends on type
   data    Json
   visible Boolean     @default(true)
+
   @@index([pageId])
 }
 
@@ -471,13 +501,14 @@ model MediaAsset {
   width        Int?
   height       Int?
   bytes        Int?
-  duration     Float?   // video length in seconds (null for images)
+  duration     Float? // video length in seconds (null for images)
   folder       String?
   /// String[] — Cloudinary tags
   tags         Json     @default("[]")
   uploadedById String?
   uploadedBy   User?    @relation(fields: [uploadedById], references: [id])
   createdAt    DateTime @default(now())
+
   @@index([uploadedById])
 }
 
@@ -552,11 +583,12 @@ model AuditLog {
   id        String   @id @default(cuid())
   userId    String?
   user      User?    @relation(fields: [userId], references: [id])
-  action    String   // e.g. "booking.status_change", "settings.update"
-  entity    String   // e.g. "Booking", "SiteSettings"
+  action    String // e.g. "booking.status_change", "settings.update"
+  entity    String // e.g. "Booking", "SiteSettings"
   entityId  String?
   details   Json?
   createdAt DateTime @default(now())
+
   @@index([userId])
   @@index([createdAt])
 }
@@ -564,45 +596,45 @@ model AuditLog {
 // ─── Invoicing ────────────────────────────────────────────────────────────────
 
 model Invoice {
-  id           String        @id @default(cuid())
-  invoiceNo    String        @unique
-  status       InvoiceStatus @default(DRAFT)
+  id        String        @id @default(cuid())
+  invoiceNo String        @unique
+  status    InvoiceStatus @default(DRAFT)
 
   clientName    String
-  clientAddress String   @default("")
-  clientEmail   String   @default("")
-  clientPhone   String   @default("")
-  clientPanVat  String   @default("")
+  clientAddress String @default("")
+  clientEmail   String @default("")
+  clientPhone   String @default("")
+  clientPanVat  String @default("")
 
-  invoiceDate  DateTime @default(now())
-  dueDate      DateTime?
-  paymentMode  String   @default("Credit")
+  invoiceDate DateTime  @default(now())
+  dueDate     DateTime?
+  paymentMode String    @default("Credit")
 
-  currency     String   @default("NPR")
-  vatPercent   Decimal  @default(13)
-  notes        String   @default("")
+  currency   String  @default("NPR")
+  vatPercent Decimal @default(13)
+  notes      String  @default("")
 
-  items        InvoiceItem[]
+  items InvoiceItem[]
 
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([status])
   @@index([invoiceDate])
 }
 
 model InvoiceItem {
-  id              String   @id @default(cuid())
-  invoiceId       String
-  invoice         Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  id        String  @id @default(cuid())
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
 
-  order           Int      @default(0)
-  hsCode          String   @default("")
+  order           Int     @default(0)
+  hsCode          String  @default("")
   itemName        String
-  description     String   @default("")
-  qty             Decimal  @default(1)
-  unit            String   @default("Pcs")
-  rate            Decimal  @default(0)
-  discountPercent Decimal  @default(0)
-  taxable         Boolean  @default(true)
+  description     String  @default("")
+  qty             Decimal @default(1)
+  unit            String  @default("Pcs")
+  rate            Decimal @default(0)
+  discountPercent Decimal @default(0)
+  taxable         Boolean @default(true)
 }

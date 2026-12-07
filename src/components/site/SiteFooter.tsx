@@ -8,6 +8,7 @@ import { CurrentYear } from "./CurrentYear";
 import { NewsletterSignup } from "./NewsletterSignup";
 import { MediaBackground } from "./sections/MediaBackground";
 import { safeMediaUrl } from "@/lib/media";
+import { filterNavByFeatures } from "@/lib/feature-paths";
 
 async function getFooterNav() {
   "use cache";
@@ -16,7 +17,8 @@ async function getFooterNav() {
 }
 
 export async function SiteFooter() {
-  const [settings, footerNav] = await Promise.all([getSettings(), getFooterNav()]);
+  const [settings, footerNavRows] = await Promise.all([getSettings(), getFooterNav()]);
+  const footerNav = filterNavByFeatures(footerNavRows, settings.featureFlags);
 
   const footerMedia = settings.footer ?? {};
   const hasFooterMedia = !!(safeMediaUrl(footerMedia.videoUrl) || safeMediaUrl(footerMedia.imageUrl));
